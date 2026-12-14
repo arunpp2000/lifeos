@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Synced LifeOS data: users/{uid}/{collection}/{id}.
+    // Each user can only read and write their own documents.
+    match /users/{uid}/{collection}/{docId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && collection != 'meta';
+    }
+
+    // Assistant usage counters are written only by the backend (Admin SDK).
+    match /users/{uid}/meta/{docId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

@@ -109,6 +109,7 @@ class _ModulesRow extends StatelessWidget {
     _Module('Health', Icons.favorite_rounded, AppColors.health, Routes.health),
     _Module('Medicine', Icons.medication_rounded, AppColors.medicine, Routes.medicine),
     _Module('Money', Icons.account_balance_wallet_rounded, AppColors.finance, Routes.finance),
+    _Module('App block', Icons.app_blocking_rounded, AppColors.error, Routes.appBlocker),
     _Module('Diet', Icons.restaurant_rounded, AppColors.diet, Routes.diet),
     _Module('Learning', Icons.school_rounded, AppColors.learning, Routes.learning),
     _Module('Assistant', Icons.auto_awesome_rounded, AppColors.assistant, Routes.assistant),

@@ -24,6 +24,7 @@ abstract final class Routes {
   static const learning = '/learning';
   static const dashboardSettings = '/dashboard-settings';
   static const auth = '/auth';
+  static const appBlocker = '/app-blocker';
 
   static String _withQuery(String path, Map<String, String> query) =>
       query.isEmpty ? path : Uri(path: path, queryParameters: query).toString();

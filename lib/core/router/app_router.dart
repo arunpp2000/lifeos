@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/app_blocker/presentation/app_blocker_screen.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/finance/presentation/finance_screen.dart';
@@ -93,6 +94,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.learning, builder: (_, __) => ModulePlaceholderScreen.learning()),
       GoRoute(path: Routes.dashboardSettings, builder: (_, __) => const DashboardSettingsScreen()),
       GoRoute(path: Routes.auth, builder: (_, __) => const AuthScreen()),
+      GoRoute(path: Routes.appBlocker, builder: (_, __) => const AppBlockerScreen()),
     ],
   );
   ref.onDispose(router.dispose);

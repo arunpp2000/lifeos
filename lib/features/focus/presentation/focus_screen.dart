@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/providers/core_providers.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../app_blocker/presentation/app_blocker_providers.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../tasks/domain/task.dart';
 import '../../tasks/presentation/task_providers.dart';
@@ -220,6 +223,8 @@ class _FocusScreenState extends ConsumerState<FocusScreen> with WidgetsBindingOb
           gap16,
           const _DndCard(),
           gap16,
+          const _AppBlockerCard(),
+          gap16,
           const _ScreenTimeCard(),
           if (sessions.isNotEmpty) ...[
             gap24,
@@ -329,6 +334,43 @@ class _RoundDots extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _AppBlockerCard extends ConsumerWidget {
+  const _AppBlockerCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bridge = ref.watch(nativeBridgeProvider);
+    if (!bridge.isSupported) return const SizedBox.shrink();
+    final rules = ref.watch(appBlockRulesProvider);
+    final activeCount = rules.where((r) => r.enabled).length;
+    return AppCard(
+      onTap: () => context.push(Routes.appBlocker),
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      child: Row(
+        children: [
+          const IconBadge(icon: Icons.app_blocking_rounded, color: AppColors.error, size: 34),
+          gap12,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('App blocker', style: context.textTheme.titleSmall),
+                Text(
+                  activeCount == 0
+                      ? 'Schedule allowed hours for distracting apps'
+                      : '$activeCount ${activeCount == 1 ? 'app schedule' : 'app schedules'} active',
+                  style: context.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right_rounded, color: context.palette.textTertiary),
+        ],
+      ),
     );
   }
 }

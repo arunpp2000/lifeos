@@ -48,4 +48,5 @@ class PreferencesRepository {
 abstract final class PrefKeys {
   static const lastSyncAt = 'sys.lastSyncAt';
   static const dailyReviewShownOn = 'sys.dailyReviewShownOn';
+  static const appBlockRules = 'sys.appBlockRules';
 }

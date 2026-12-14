@@ -11,8 +11,11 @@ import 'core/database/app_database.dart';
 import 'core/providers/core_providers.dart';
 import 'core/services/background_service.dart';
 import 'core/services/firebase_init.dart';
+import 'core/services/native_bridge.dart';
 import 'core/services/notification_service.dart';
 import 'core/utils/formatters.dart';
+import 'features/app_blocker/data/app_blocker_repository.dart';
+import 'features/app_blocker/presentation/app_blocker_providers.dart';
 import 'features/settings/data/preferences_repository.dart';
 import 'features/settings/domain/app_settings.dart';
 import 'features/settings/presentation/settings_controller.dart';
@@ -34,10 +37,12 @@ Future<void> bootstrap() async {
   final firebaseReady = await initFirebase();
 
   final db = AppDatabase();
+  final prefsRepo = PreferencesRepository(db);
   final settings = AppSettings.fromMap(
-    await PreferencesRepository(db).readAll(),
+    await prefsRepo.readAll(),
     defaultCurrency: MoneyFormatter.defaultCurrencyForLocale(kIsWeb ? 'en_US' : Platform.localeName),
   );
+  final appBlockRules = await AppBlockerRepository(prefsRepo, NativeBridge()).loadRules();
 
   final notifications = LocalNotificationService();
   try {
@@ -54,6 +59,7 @@ Future<void> bootstrap() async {
         firebaseReadyProvider.overrideWithValue(firebaseReady),
         notificationServiceProvider.overrideWithValue(notifications),
         initialSettingsProvider.overrideWithValue(settings),
+        initialAppBlockRulesProvider.overrideWithValue(appBlockRules),
       ],
       child: const LifeOSApp(),
     ),

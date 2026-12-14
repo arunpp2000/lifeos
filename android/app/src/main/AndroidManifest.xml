@@ -59,6 +59,27 @@
             android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"
             android:exported="false" />
 
+        <activity
+            android:name=".BlockedAppActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:theme="@style/NormalTheme" />
+
+        <service
+            android:name=".AppBlockerAccessibilityService"
+            android:exported="true"
+            android:label="@string/app_blocker_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/app_blocker_accessibility_config" />
+        </service>
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

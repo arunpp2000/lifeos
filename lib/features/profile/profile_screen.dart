@@ -381,6 +381,13 @@ class ProfileScreen extends ConsumerWidget {
                 await controller.save((s) => s.copyWith(appLockEnabled: v));
               },
             ),
+            _Tile(
+              icon: Icons.app_blocking_rounded,
+              color: AppColors.error,
+              title: 'App blocker',
+              subtitle: 'Schedule allowed hours for distracting apps',
+              onTap: () => context.push(Routes.appBlocker),
+            ),
           ]),
 
           // ── AI

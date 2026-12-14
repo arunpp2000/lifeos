@@ -21,9 +21,22 @@ class ScreenTimeReport {
   final List<AppUsage> apps;
 }
 
+class InstalledAppInfo {
+  const InstalledAppInfo({
+    required this.packageName,
+    required this.appName,
+    this.iconBytes,
+  });
+
+  final String packageName;
+  final String appName;
+  final Uint8List? iconBytes;
+}
+
 /// Dart side of the Kotlin MethodChannel in `MainActivity.kt`.
-/// Provides digital-wellbeing data (UsageStatsManager) and Do Not Disturb
-/// control during focus sessions. All calls are no-ops off Android.
+/// Provides digital-wellbeing data (UsageStatsManager), Do Not Disturb
+/// control during focus sessions, and App Blocker native hooks.
+/// All calls are no-ops off Android.
 class NativeBridge {
   NativeBridge([MethodChannel? channel])
       : _channel = channel ?? const MethodChannel('com.lifeos/native');
@@ -73,4 +86,29 @@ class NativeBridge {
   /// Returns true if the interruption filter was changed.
   Future<bool> setDoNotDisturb(bool enabled) async =>
       await _invoke<bool>('setDnd', {'enabled': enabled}) ?? false;
+
+  Future<List<InstalledAppInfo>> getInstalledApps() async {
+    final raw = await _invoke<List<Object?>>('getInstalledApps');
+    if (raw == null) return const [];
+    return raw.whereType<Map<Object?, Object?>>().map((m) {
+      final bytes = m['iconBytes'];
+      Uint8List? icon;
+      if (bytes is Uint8List && bytes.isNotEmpty) {
+        icon = bytes;
+      }
+      return InstalledAppInfo(
+        packageName: m['packageName'] as String? ?? '',
+        appName: m['appName'] as String? ?? '',
+        iconBytes: icon,
+      );
+    }).where((a) => a.packageName.isNotEmpty).toList();
+  }
+
+  Future<bool> isAppBlockerServiceEnabled() async =>
+      await _invoke<bool>('isAppBlockerServiceEnabled') ?? false;
+
+  Future<void> openAccessibilitySettings() => _invoke<bool>('openAccessibilitySettings');
+
+  Future<void> syncAppBlockRules(String rulesJson) =>
+      _invoke<bool>('syncAppBlockRules', {'rulesJson': rulesJson});
 }

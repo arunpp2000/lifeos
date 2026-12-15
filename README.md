@@ -28,7 +28,9 @@ flutter analyze
 flutter test
 flutter run
 ```
-
+Platform  Firebase App Id
+android   1:469091434439:android:5a545e73216fe76585e3e2
+ios       1:469091434439:ios:cb663f458f49c38885e3e2
 The app runs fully offline in **local-only mode** until you set up Firebase.
 
 ### If `flutter pub get` complains about versions

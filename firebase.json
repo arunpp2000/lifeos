@@ -1,12 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules"
-  },
-  "functions": [
-    {
-      "source": "functions",
-      "codebase": "default",
-      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
-    }
-  ]
-}
+{"firestore":{"rules":"firestore.rules"},"functions":[{"source":"functions","codebase":"default","predeploy":["npm --prefix \"$RESOURCE_DIR\" run build"]}],"flutter":{"platforms":{"android":{"default":{"projectId":"lifeos-8bcc8","appId":"1:469091434439:android:5a545e73216fe76585e3e2","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"lifeos-8bcc8","configurations":{"android":"1:469091434439:android:5a545e73216fe76585e3e2","ios":"1:469091434439:ios:cb663f458f49c38885e3e2"}}}}}}
